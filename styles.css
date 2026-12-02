@@ -1118,6 +1118,22 @@ section[id] { scroll-margin-top: 92px; }
   letter-spacing: .02em;
 }
 .site-footer__meta { text-align: right; }
+.site-footer__sns {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 14px;
+}
+.site-footer__sns a {
+  color: rgba(255, 255, 255, .82);
+  font-size: .8rem;
+  letter-spacing: .02em;
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+  padding-bottom: 2px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.site-footer__sns a:hover { color: #FFFFFF; border-color: var(--gold-soft); }
 .site-footer__meta p:first-child { color: var(--gold-soft); letter-spacing: .04em; font-weight: 600; }
 
 /* ---------- 모바일 콜바 ---------- */
@@ -1196,6 +1212,7 @@ section[id] { scroll-margin-top: 92px; }
   .faq-wrap { grid-template-columns: 1fr; gap: 30px; }
   .visit { grid-template-columns: 1fr; }
   .site-footer__meta { text-align: left; }
+  .site-footer__sns { justify-content: flex-start; }
 }
 
 @media (max-width: 700px) {
