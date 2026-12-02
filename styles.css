@@ -819,6 +819,131 @@ section[id] { scroll-margin-top: 92px; }
 .dolbanji__copy strong { color: var(--ink); font-weight: 600; }
 .dolbanji__copy .btn { margin-top: 26px; }
 
+.dolbanji__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dolbanji__specs li {
+  padding: 5px 11px 6px;
+  font-size: .75rem;
+  line-height: 1.4;
+  letter-spacing: .005em;
+  color: var(--gold-deep);
+  background: var(--gold-tint);
+  border: 1px solid rgba(169, 133, 74, .18);
+  border-radius: 100px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 실제 손님 후기 (돌반지) */
+.dolbanji-reviews {
+  margin-top: clamp(38px, 5vw, 64px);
+  padding-top: clamp(28px, 3.6vw, 44px);
+  border-top: 1px solid var(--line-strong);
+}
+.dolbanji-reviews__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: clamp(18px, 2.4vw, 26px);
+}
+.dolbanji-reviews__head h4 {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.18rem, 1.7vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.03em;
+  color: var(--ink);
+}
+.dolbanji-reviews__meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: .78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dolbanji-reviews__meta strong {
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  font-weight: 400;
+  color: var(--ink);
+}
+.dolbanji-reviews__meta span {
+  font-size: .7rem;
+  color: var(--muted);
+  opacity: .75;
+}
+
+.review-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-items: start;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-wall__item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px -40px rgba(28, 26, 23, .55);
+}
+.review-wall__item img {
+  width: 100%;
+  height: auto;
+}
+.review-wall__cap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 10px 12px 11px;
+  font-size: .71rem;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.review-wall__tag {
+  padding: 1px 7px 2px;
+  font-size: .63rem;
+  letter-spacing: .01em;
+  color: var(--gold-deep);
+  background: var(--gold-tint);
+  border: 1px solid rgba(169, 133, 74, .22);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.dolbanji-reviews__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: clamp(16px, 2vw, 22px);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  border-bottom: 1px solid rgba(169, 133, 74, .45);
+  padding-bottom: 2px;
+}
+.dolbanji-reviews__more:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
 /* ---------- 이용 절차 ---------- */
 .process {
   display: grid;
@@ -1369,6 +1494,7 @@ section[id] { scroll-margin-top: 92px; }
   .price-grid { grid-template-columns: 1fr; }
   .price-side { position: static; }
   .dolbanji { grid-template-columns: .8fr 1fr; gap: 28px; }
+  .review-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .items { grid-template-columns: repeat(2, 1fr); }
   .process { grid-template-columns: repeat(2, 1fr); gap: 30px 24px; }
   .cards { column-gap: 40px; }
@@ -1439,6 +1565,15 @@ section[id] { scroll-margin-top: 92px; }
   .dolbanji__figure figcaption { font-size: .72rem; }
   .dolbanji__copy h3 { font-size: 1.42rem; margin-bottom: 14px; }
   .dolbanji__copy p { font-size: .88rem; }
+  .dolbanji__specs { margin-top: 16px; gap: 6px; }
+  .dolbanji__specs li { padding: 4px 9px 5px; font-size: .71rem; }
+  .dolbanji__copy .btn { margin-top: 22px; }
+  .dolbanji-reviews { margin-top: 34px; padding-top: 24px; }
+  .dolbanji-reviews__head { display: block; margin-bottom: 16px; }
+  .dolbanji-reviews__head h4 { font-size: 1.16rem; }
+  .dolbanji-reviews__meta { margin-top: 10px; }
+  .review-wall { grid-template-columns: 1fr; gap: 14px; }
+  .review-wall__cap { font-size: .69rem; padding: 9px 11px 10px; }
   .cards { grid-template-columns: 1fr; gap: 12px; }
   .card { padding: 22px 20px 24px; }
   .card__num { margin-bottom: 10px; }
