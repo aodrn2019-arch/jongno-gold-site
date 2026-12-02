@@ -521,6 +521,37 @@ section[id] { scroll-margin-top: 92px; }
   text-transform: uppercase;
 }
 
+.price-sale {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 6px;
+  padding: 15px 18px;
+  background: var(--gold-tint);
+  border: 1px solid rgba(216, 199, 166, .85);
+  border-radius: 10px;
+}
+.price-sale__label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  letter-spacing: .02em;
+}
+.price-sale__value {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.price-sale__value strong { font-weight: 600; }
+.price-sale__value small {
+  font-family: var(--sans);
+  font-size: .72rem;
+  color: var(--muted);
+  margin-left: 4px;
+}
 .price-table {
   width: 100%;
   border-collapse: collapse;
