@@ -405,6 +405,13 @@ section[id] { scroll-margin-top: 92px; }
   text-transform: uppercase;
   color: var(--gold-deep);
 }
+.hero__card-label-sub {
+  font-size: .92em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
 .hero__card-price {
   grid-column: 2;
   text-align: right;
@@ -584,19 +591,46 @@ section[id] { scroll-margin-top: 92px; }
 
 .price-sale {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
   margin: 18px 0 4px;
-  padding: 14px 16px;
+  padding: 15px 18px;
   background: var(--gold-tint);
   border: 1px solid rgba(216, 199, 166, .75);
   border-left: 2px solid var(--gold);
   border-radius: 2px;
 }
+.price-sale__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+.price-sale__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 5px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #FBF7EE;
+  font-size: .66rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.price-sale__badge::before {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  flex: none;
+}
 .price-sale__label {
-  font-size: .78rem;
+  font-size: .82rem;
   font-weight: 600;
   color: var(--gold-deep);
   letter-spacing: .015em;
@@ -613,6 +647,37 @@ section[id] { scroll-margin-top: 92px; }
   font-size: .7rem;
   color: var(--muted);
   margin-left: 4px;
+}
+.price-buy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin: 28px 0 0;
+  padding-bottom: 11px;
+  border-bottom: 2px solid var(--ink);
+}
+.price-buy__title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.price-buy__title span {
+  font-size: .92em;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+.price-buy__sub {
+  margin: 0;
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
 }
 .price-table {
   width: 100%;
