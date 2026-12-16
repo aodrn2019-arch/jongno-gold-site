@@ -24,6 +24,8 @@
 
 ## 페이지별 요약
 
+- 전체 본문(12페이지 원문): https://jongno-gold.com/llms-full.txt
+
 - 홈 https://jongno-gold.com/ — 오늘의 매입가·판매가, 이용 절차, 오시는 길. 매입가와 판매가를 나눠 표기합니다.
 - 오늘의 시세 https://jongno-gold.com/gold-price/ — 순금 24K·18K·14K·치금의 살 때/팔 때 시세를 한 표에 정리.
 - 금매입 안내 https://jongno-gold.com/gold-buy/ — 수원 금매입 품목과 절차, 신분증·지급 방법. 감정 수수료 0원, 당일 현금·계좌 지급.
