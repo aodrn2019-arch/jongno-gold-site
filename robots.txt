@@ -1,7 +1,8 @@
+# 검색·AI 검색 봇에 매장 정보가 인용될 수 있도록 모든 페이지를 허용합니다.
 User-agent: *
 Allow: /
 
-# AI 검색·요약 봇에 매장 정보가 인용될 수 있도록 명시적으로 허용합니다.
+# AI 검색·요약 봇
 User-agent: GPTBot
 Allow: /
 
@@ -14,6 +15,9 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
@@ -23,10 +27,22 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: Yeti
 Allow: /
 
 User-agent: NaverBot
+Allow: /
+
+User-agent: Daum
 Allow: /
 
 Sitemap: https://jongno-gold.com/sitemap.xml

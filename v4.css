@@ -1,0 +1,81 @@
+/* =========================================================
+   시안 v4 — 새 문구 페이지에서만 쓰는 스타일
+   (배포 전 로컬 시안 전용. styles.css는 건드리지 않습니다)
+   ========================================================= */
+
+.talk { max-width: 60ch; }
+.talk p {
+  font-size: 1.03rem;
+  line-height: 2.05;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.talk p + p { margin-top: 1.05em; }
+.talk strong {
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(transparent 64%, var(--gold-tint) 64%);
+}
+.talk + .talk,
+.talk + .items,
+.talk + .cta-note,
+.talk + .photo-figure,
+.talk--after { margin-top: clamp(24px, 3vw, 34px); }
+
+/* 사장님이 하신 말을 그대로 앞세울 때 */
+.pitch {
+  max-width: 46ch;
+  margin: 0 0 clamp(20px, 2.4vw, 28px);
+  padding-left: clamp(16px, 2vw, 22px);
+  border-left: 2px solid var(--gold);
+  font-family: var(--serif);
+  font-size: clamp(1.12rem, 2.1vw, 1.4rem);
+  line-height: 1.85;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.talk__link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: clamp(22px, 2.6vw, 30px) 0 0;
+}
+
+@media (max-width: 760px) {
+  .talk p { font-size: .97rem; line-height: 2; }
+  .pitch { font-size: 1.08rem; line-height: 1.8; }
+  .talk__link .btn { flex: 1 1 40%; text-align: center; }
+}
+
+/* ---------- 세로형 · 가로형 스튜디오 컷 ---------- */
+/* 세로 사진(4:5)은 히어로에서 위아래가 덜 잘리도록 비율을 바꿉니다. */
+.page-hero__media--tall img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 46%;
+}
+/* 커플링 링 케이스 컬은 사진을 조금 작게(1:1) */
+.page-hero__media--ring img {
+  aspect-ratio: 1 / 1;
+  object-position: 50% 50%;
+}
+/* 세로 동영상 히어로 */
+.page-hero__media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-hero__media--tall video {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 40%;
+}
+/* 2:3 세로 사진(골드바 홀마크) */
+.page-hero__media--portrait img {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 50%;
+}
+/* 3:2 가로 사진(돌반지)은 좌우가 잘리지 않게 */
+.page-hero__media--wide img {
+  aspect-ratio: 3 / 2;
+}
