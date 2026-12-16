@@ -244,13 +244,22 @@
       <span class="brand__sub">금거래소 수원영통점</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#price">오늘의 시세</a>
-      <a href="gold-buy/index.html">금매입</a>
-      <a href="#process">이용 절차</a>
-      <a href="#why">매장 이야기</a>
-      <a href="#items">취급 품목</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="#visit">오시는 길</a>
+      <a href="/gold-price/">오늘의 시세</a>
+      <a href="/global-gold/">국제 금시세</a>
+      <a href="/gold-buy/">금매입</a>
+      <div class="nav-drop" data-nav-drop>
+        <button class="nav-drop__btn" type="button" aria-expanded="false" aria-controls="nav-items" aria-haspopup="true">품목 <span class="nav-drop__caret" aria-hidden="true">▾</span></button>
+        <div class="nav-drop__menu" id="nav-items">
+          <a href="/14k-18k/">14K·18K 주얼리</a>
+          <a href="/gold-jewelry/">순금 주얼리</a>
+          <a href="/couple-ring/">커플링</a>
+          <a href="/dolbanji/">돌반지</a>
+          <a href="/gold-gift/">골드바·선물</a>
+          <a href="/wedding-diamond/">예물·다이아</a>
+        </div>
+      </div>
+      <a href="/about/">매장 소개</a>
+      <a href="/visit/">오시는 길</a>
     </nav>
     <a class="btn btn--line header__cta" href="tel:050713751079">전화 상담</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
@@ -258,13 +267,17 @@
     </button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#price">오늘의 시세</a>
-    <a href="gold-buy/index.html">금매입</a>
-    <a href="#process">이용 절차</a>
-    <a href="#why">매장 이야기</a>
-    <a href="#items">취급 품목</a>
-    <a href="#faq">자주 묻는 질문</a>
-    <a href="#visit">오시는 길</a>
+    <a href="/gold-price/">오늘의 시세</a>
+    <a href="/global-gold/">국제 금시세</a>
+    <a href="/gold-buy/">금매입</a>
+    <a href="/14k-18k/">14K·18K 주얼리</a>
+    <a href="/gold-jewelry/">순금 주얼리</a>
+    <a href="/couple-ring/">커플링</a>
+    <a href="/dolbanji/">돌반지</a>
+    <a href="/gold-gift/">골드바·선물</a>
+    <a href="/wedding-diamond/">예물·다이아</a>
+    <a href="/about/">매장 소개</a>
+    <a href="/visit/">오시는 길</a>
     <a class="mobile-menu__call" href="tel:050713751079">0507-1375-1079 전화하기</a>
   </div>
 </header>
@@ -313,6 +326,18 @@
       <a class="notice__phone" href="tel:050713751079">0507-1375-1079</a>
     </div>
   </aside>
+
+  <!-- DESIGN CHANNELS (시세표 바로 위) -->
+  <section class="design-strip" aria-label="제품 디자인 채널">
+    <div class="wrap design-strip__inner">
+      <p class="design-strip__text"><strong>제품 디자인이 궁금하시면</strong><span>매장에 있는 제품 사진을 인스타그램과 유튜브에 올려 두었습니다.</span></p>
+      <div class="design-strip__links">
+        <a href="https://www.instagram.com/jongno__jewelry_/" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradTop" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FDD55F"/><stop offset="35%" stop-color="#F6506B"/><stop offset="70%" stop-color="#D62976"/><stop offset="100%" stop-color="#7B2CB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igGradTop)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#igGradTop)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#D62976"/></svg>인스타그램 <span aria-hidden="true">→</span></a>
+        <a href="https://www.youtube.com/@jongno__jewelry" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.4" y="4.6" width="21.2" height="14.8" rx="4.6" fill="#FF0000"/><path d="M9.9 8.6l6 3.4-6 3.4z" fill="#FFFFFF"/></svg>유튜브 <span aria-hidden="true">→</span></a>
+        <a href="https://m.place.naver.com/place/1875447754/home" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c-4.3 0-7.8 3.4-7.8 7.7 0 5.5 7.8 12.7 7.8 12.7s7.8-7.2 7.8-12.7c0-4.3-3.5-7.7-7.8-7.7z" fill="#03C75A"/><circle cx="12" cy="9.4" r="2.9" fill="#FFFFFF"/></svg>네이버 플레이스 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- PRICE -->
   <section class="section section--cream" id="price">
@@ -551,38 +576,48 @@
         <article class="item">
           <h3>순금 주얼리 · 골드바</h3>
           <p>골드바를 늘어놓을 자리 대신 주얼리를 더 채웠습니다. 골드바는 무게별로 매장 안에 있고, 말씀하시면 바로 꺼내 드립니다. 매입과 판매를 함께 하고, 중량과 함량을 확인한 뒤 시세를 안내합니다.</p>
+          <div class="item__links">
+            <a href="/gold-jewelry/">순금 주얼리 보기 <span aria-hidden="true">→</span></a>
+            <a href="/gold-gift/">골드바·선물 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="item">
           <h3>18K · 14K 주얼리</h3>
           <p>반지·목걸이·귀걸이·팔찌. 매입하고, 사이즈와 디자인 상담 후 주문 제작도 합니다.</p>
+          <div class="item__links">
+            <a href="/14k-18k/">14K·18K 주얼리 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="item">
           <h3>돌반지 · 첫돌 선물</h3>
           <p>24K 순금 돌반지와 팔찌, 목걸이. 아이 첫돌 선물로 오래 찾는 품목입니다.</p>
+          <div class="item__links">
+            <a href="/dolbanji/">돌반지 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="item">
           <h3>커플링 · 예물</h3>
           <p>커플링과 결혼 예물 상담. 예산과 취향에 맞춰 매장에서 함께 고릅니다.</p>
+          <div class="item__links">
+            <a href="/couple-ring/">커플링 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="item">
           <h3>다이아몬드</h3>
           <p>다이아몬드는 4C<small>(Carat · Color · Clarity · Cut)</small>로 봅니다. 세팅된 제품도 금과 함께 그 기준대로 확인해 안내해 드립니다.</p>
+          <div class="item__links">
+            <a href="/wedding-diamond/">예물·다이아 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
         <article class="item">
           <h3>끊어진 금 · 치금</h3>
           <p>끊어진 목걸이, 한쪽만 남은 귀걸이, 이물질이 붙은 치금까지 함량 기준으로 매입합니다.</p>
+          <div class="item__links">
+            <a href="/gold-buy/">금매입 안내 보기 <span aria-hidden="true">→</span></a>
+          </div>
         </article>
       </div>
       <p class="items__note">※ 주문 제작과 예물 상담은 준비 기간이 필요할 수 있으니 방문 전 전화로 문의해 주세요.</p>
-
-      <div class="items__more">
-        <p><strong>제품 디자인이 궁금하시면</strong><br>매장에 있는 제품 사진을 인스타그램과 유튜브에 올려 두었습니다.</p>
-        <div class="items__more-links">
-          <a href="https://www.instagram.com/jongno__jewelry_/" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FDD55F"/><stop offset="35%" stop-color="#F6506B"/><stop offset="70%" stop-color="#D62976"/><stop offset="100%" stop-color="#7B2CB4"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.35" fill="#D62976"/></svg>인스타그램 <span aria-hidden="true">→</span></a>
-          <a href="https://www.youtube.com/@jongno__jewelry" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.4" y="4.6" width="21.2" height="14.8" rx="4.6" fill="#FF0000"/><path d="M9.9 8.6l6 3.4-6 3.4z" fill="#FFFFFF"/></svg>유튜브 <span aria-hidden="true">→</span></a>
-          <a href="https://m.place.naver.com/place/1875447754/home" target="_blank" rel="noopener"><svg class="sns-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c-4.3 0-7.8 3.4-7.8 7.7 0 5.5 7.8 12.7 7.8 12.7s7.8-7.2 7.8-12.7c0-4.3-3.5-7.7-7.8-7.7z" fill="#03C75A"/><circle cx="12" cy="9.4" r="2.9" fill="#FFFFFF"/></svg>네이버 플레이스 <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -705,21 +740,40 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap site-footer__inner">
-    <div>
-      <p class="site-footer__brand">종로금은방 금거래소 수원영통점</p>
-      <p>경기 수원시 영통구 반달로7번길 16 e폴리스 113호</p>
-      <p>0507-1375-1079 · 월~토 10:00~20:00 · 일 11:00~19:00</p>
-    </div>
-    <div class="site-footer__meta">
-      <ul class="site-footer__sns">
-        <li><a href="https://m.place.naver.com/place/1875447754/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
-        <li><a href="https://www.instagram.com/jongno__jewelry_/" target="_blank" rel="noopener">인스타그램</a></li>
-        <li><a href="https://blog.naver.com/nissi_31" target="_blank" rel="noopener">블로그</a></li>
-        <li><a href="https://www.youtube.com/@jongno__jewelry" target="_blank" rel="noopener">유튜브</a></li>
+  <div class="wrap">
+    <nav class="site-footer__nav" aria-label="사이트 안내">
+      <p class="site-footer__nav-title">사이트 안내</p>
+      <ul>
+        <li><a href="/">홈</a></li>
+        <li><a href="/gold-price/">오늘의 시세</a></li>
+        <li><a href="/global-gold/">국제 금시세</a></li>
+        <li><a href="/gold-buy/">금매입</a></li>
+        <li><a href="/14k-18k/">14K·18K 주얼리</a></li>
+        <li><a href="/gold-jewelry/">순금 주얼리</a></li>
+        <li><a href="/couple-ring/">커플링</a></li>
+        <li><a href="/dolbanji/">돌반지</a></li>
+        <li><a href="/gold-gift/">골드바·선물</a></li>
+        <li><a href="/wedding-diamond/">예물·다이아</a></li>
+        <li><a href="/about/">매장 소개</a></li>
+        <li><a href="/visit/">오시는 길</a></li>
       </ul>
-      <p>수원 금거래소 · 수원 금은방 · 수원 금매입</p>
-      <p>© <span id="year">2026</span> 종로금은방 금거래소 수원영통점. All rights reserved.</p>
+    </nav>
+    <div class="site-footer__inner">
+      <div>
+        <p class="site-footer__brand">종로금은방 금거래소 수원영통점</p>
+        <p>경기 수원시 영통구 반달로7번길 16 e폴리스 113호</p>
+        <p>0507-1375-1079 · 월~토 10:00~20:00 · 일 11:00~19:00</p>
+      </div>
+      <div class="site-footer__meta">
+        <ul class="site-footer__sns">
+          <li><a href="https://m.place.naver.com/place/1875447754/home" target="_blank" rel="noopener">네이버 플레이스</a></li>
+          <li><a href="https://www.instagram.com/jongno__jewelry_/" target="_blank" rel="noopener">인스타그램</a></li>
+          <li><a href="https://blog.naver.com/nissi_31" target="_blank" rel="noopener">블로그</a></li>
+          <li><a href="https://www.youtube.com/@jongno__jewelry" target="_blank" rel="noopener">유튜브</a></li>
+        </ul>
+        <p>수원 금거래소 · 수원 금은방 · 수원 금매입</p>
+        <p>© <span id="year">2026</span> 종로금은방 금거래소 수원영통점. All rights reserved.</p>
+      </div>
     </div>
   </div>
 </footer>

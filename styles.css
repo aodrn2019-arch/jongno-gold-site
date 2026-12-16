@@ -3456,3 +3456,237 @@ a.quick-card:active { background: var(--gold-tint); }
 }
 
 .price-val { white-space: nowrap; }
+
+/* =========================================================
+   메인페이지 — 전체 페이지 링크 (12/16)
+   · 상단 '품목' 드롭다운 / 품목 카드 링크 / 푸터 사이트 안내
+   ========================================================= */
+
+/* ---------- 상단 드롭다운 ---------- */
+.nav-drop { position: relative; display: flex; align-items: center; }
+.nav-drop__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.nav-drop__btn::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--ink);
+  transition: width .28s ease;
+}
+.nav-drop:hover .nav-drop__btn,
+.nav-drop.is-open .nav-drop__btn,
+.nav-drop__btn:focus-visible { color: var(--ink); }
+.nav-drop:hover .nav-drop__btn::after,
+.nav-drop.is-open .nav-drop__btn::after,
+.nav-drop__btn:focus-visible::after { width: 100%; }
+.nav-drop__caret {
+  font-size: .62em;
+  line-height: 1;
+  transform: translateY(-1px);
+  transition: transform .2s ease;
+}
+.nav-drop:hover .nav-drop__caret,
+.nav-drop.is-open .nav-drop__caret { transform: translateY(-1px) rotate(180deg); }
+.nav-drop__menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 188px;
+  padding: 8px 0;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px -30px rgba(28, 26, 23, .38);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+  z-index: 61;
+}
+/* 버튼과 메뉴 사이의 빈 틈에서도 호버가 끊기지 않도록 */
+.nav-drop__menu::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -16px;
+  height: 16px;
+}
+.nav-drop:hover .nav-drop__menu,
+.nav-drop:focus-within .nav-drop__menu,
+.nav-drop.is-open .nav-drop__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+.nav .nav-drop__menu a {
+  position: static;
+  display: block;
+  padding: 10px 18px;
+  white-space: nowrap;
+  font-size: .84rem;
+  color: var(--ink-soft);
+}
+.nav .nav-drop__menu a::after { display: none; }
+.nav .nav-drop__menu a:hover,
+.nav .nav-drop__menu a:focus-visible { background: var(--gold-tint); color: var(--ink); }
+
+/* ---------- 품목 카드 링크 ---------- */
+#items .item { display: flex; flex-direction: column; }
+.item__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  position: relative;
+  z-index: 1;
+}
+.item__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 3px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--gold-deep);
+  border-bottom: 1px solid rgba(169, 133, 74, .5);
+  transition: color .2s ease, border-color .2s ease;
+}
+.item__links a span[aria-hidden] { transition: transform .2s ease; }
+.item__links a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.item__links a:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ---------- 푸터 사이트 안내 ---------- */
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 26px;
+  padding-bottom: 20px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.site-footer__nav-title {
+  margin: 0;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: var(--gold-soft);
+}
+.site-footer__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.site-footer__nav a {
+  font-size: .78rem;
+  color: rgba(255, 255, 255, .74);
+  letter-spacing: .01em;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color .2s ease, border-color .2s ease;
+}
+.site-footer__nav a:hover { color: #FFFFFF; border-bottom-color: var(--gold-soft); }
+
+/* ---------- 제품 디자인 채널 스트립 (시세표 위) ---------- */
+.design-strip {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.design-strip__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+.design-strip__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.design-strip__text strong { font-weight: 600; color: var(--ink); }
+.design-strip__text span { font-size: .8rem; color: var(--muted); }
+.design-strip__links { display: flex; flex-wrap: wrap; gap: 6px; }
+.design-strip__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  border: 1px solid rgba(169, 133, 74, .5);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: #FFFFFF;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.design-strip__links a:hover { color: #FFFFFF; background: var(--gold-deep); border-color: var(--gold-deep); }
+
+@media (max-width: 700px) {
+  .item__links { padding-top: 14px; gap: 6px 14px; }
+  .item__links a { font-size: .82rem; }
+  .design-strip__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .design-strip__text { display: block; font-size: .8rem; }
+  .design-strip__text span { display: block; margin-top: 1px; font-size: .76rem; }
+  .design-strip__links { width: 100%; gap: 6px; }
+  .design-strip__links a {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 7px;
+    font-size: .74rem;
+  }
+  .site-footer__nav { gap: 8px 16px; padding-bottom: 16px; margin-bottom: 22px; }
+  .site-footer__nav ul { gap: 6px 14px; }
+  .site-footer__nav a { font-size: .76rem; }
+}
+
+/* 모바일 전체 메뉴가 길어졌을 때: 메뉴 안에서 스크롤, 열려 있는 동안 하단 콜바 숨김 */
+@media (max-width: 960px) {
+  .mobile-menu {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 700px) {
+  .mobile-menu {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    padding-bottom: 30px;
+  }
+  body.menu-open .callbar { display: none; }
+}
