@@ -471,6 +471,143 @@ section[id] { scroll-margin-top: 92px; }
   color: var(--ink);
 }
 
+/* ---------- 첫 화면 일자 시세 보드 ---------- */
+.hero__visual--board {
+  padding-bottom: 0;
+}
+.hero-board {
+  background: #FFFFFF;
+  border: 1px solid #DFD5C2;
+  border-top: 3px solid #9B7B3C;
+  border-radius: 6px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 18px 44px -28px rgba(24, 20, 16, .18);
+}
+.hero-board__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ECE4D6;
+  font-size: .78rem;
+  color: #6B6257;
+}
+.hero-board__date strong {
+  color: #1B1712;
+  font-weight: 600;
+}
+.hero-board__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 600;
+  color: #8A6A2E;
+  background: #FBF6EA;
+  border: 1px solid #E8D9B8;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.hero-board__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B88E3D;
+}
+.hero-board__main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.hero-board__kpi {
+  border-radius: 5px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero-board__kpi--buy {
+  background: #1D1914;
+  color: #FBF8F3;
+}
+.hero-board__kpi--sell {
+  background: #FBF7EE;
+  border: 1px solid #E5DAC4;
+  color: #1B1712;
+}
+.hero-board__kpi-label {
+  font-size: .72rem;
+  letter-spacing: .02em;
+  opacity: .86;
+}
+.hero-board__kpi-label em {
+  font-style: normal;
+  margin-left: 4px;
+  color: #D7B673;
+  font-weight: 600;
+}
+.hero-board__kpi--sell .hero-board__kpi-label em {
+  color: #8A6A2E;
+}
+.hero-board__kpi-val {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.hero-board__kpi-val small {
+  font-family: 'Pretendard Variable', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  margin-left: 2px;
+}
+.hero-board__kpi-sub {
+  font-size: .68rem;
+  opacity: .72;
+}
+.hero-board__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid #ECE4D6;
+}
+.hero-board__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid #F1ECE2;
+  font-size: .86rem;
+  color: #4D453B;
+}
+.hero-board__row strong {
+  color: #1B1712;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hero-board__row--perk strong {
+  color: #8A6A2E;
+}
+.hero-board__foot {
+  margin-top: 12px;
+  font-size: .72rem;
+  color: #7A7063;
+  line-height: 1.5;
+}
+.hero-board__foot a {
+  color: #1B1712;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* ---------- 안내 스트립 ---------- */
 .notice {
   background: var(--dark);
@@ -578,6 +715,9 @@ section[id] { scroll-margin-top: 92px; }
   gap: clamp(18px, 2.4vw, 26px);
   align-items: start;
 }
+/* 첫 화면 시세 보드와 겹치는 시세 카드를 뺀 1단 배치 */
+.price-grid--single { grid-template-columns: 1fr; }
+.price-grid--single .price-side { position: static; }
 .price-card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -1617,6 +1757,7 @@ section[id] { scroll-margin-top: 92px; }
   }
   /* 히어로 사진 위로 살짝 걸치는 시세 카드 */
   .hero__visual { padding-bottom: 38px; }
+  .hero__visual--board { padding-bottom: 0; }
   .hero__frame {
     border-bottom: 1px solid var(--line);
     border-radius: var(--radius);
@@ -1674,7 +1815,8 @@ section[id] { scroll-margin-top: 92px; }
   .site-header__inner { height: 64px; }
   .brand__name { font-size: 1.1rem; }
   .brand__sub { font-size: .55rem; letter-spacing: .18em; }
-  .hero { padding-top: 28px; }
+  .hero { padding-top: 18px; }
+  .hero__grid { gap: 24px; }
   .hero h1 { font-size: clamp(1.95rem, 7.9vw, 2.5rem); line-height: 1.4; }
   .lede { margin-top: 18px; font-size: .9rem; line-height: 1.9; }
   .hero__actions { margin-top: 26px; gap: 8px; }
@@ -1691,6 +1833,14 @@ section[id] { scroll-margin-top: 92px; }
   .hero__card-price strong { font-size: 1.24rem; }
   .hero__card-price small { font-size: .66rem; }
   .hero__card-note { font-size: .65rem; }
+  .hero-board { padding: 14px 15px 13px; }
+  .hero-board__head { padding-bottom: 10px; font-size: .74rem; }
+  .hero-board__main { gap: 8px; margin-top: 11px; }
+  .hero-board__kpi { padding: 10px 11px; }
+  .hero-board__kpi-val { font-size: 1.28rem; }
+  .hero-board__list { grid-template-columns: 1fr; gap: 0; margin-top: 9px; padding-top: 4px; }
+  .hero-board__row { padding: 7px 2px; font-size: .82rem; }
+  .hero-board__foot { margin-top: 9px; font-size: .68rem; }
   .section { padding: 52px 0 60px; }
   .section-head { margin-bottom: 30px; gap: 18px; }
   .section-head h2 { font-size: clamp(1.5rem, 6.1vw, 1.95rem); }
