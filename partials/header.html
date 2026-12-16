@@ -12,12 +12,22 @@
       <span class="brand__sub">금거래소 수원영통점</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="{{ROOT}}#price">오늘의 시세</a>
-      <a href="{{ROOT}}gold-buy/index.html">금매입</a>
-      <a href="{{ROOT}}14k-18k/index.html">14K·18K 주얼리</a>
-      <a href="{{ROOT}}gold-jewelry/index.html">순금 주얼리</a>
-      <a href="{{ROOT}}gold-gift/index.html">골드바·선물</a>
-      <a href="{{ROOT}}visit/index.html">오시는 길</a>
+      <a href="{{ROOT}}gold-price/">오늘의 시세</a>
+      <a href="{{ROOT}}global-gold/">국제 금시세</a>
+      <a href="{{ROOT}}gold-buy/">금매입</a>
+      <div class="nav-drop" data-nav-drop>
+        <button class="nav-drop__btn" type="button" aria-expanded="false" aria-controls="nav-items" aria-haspopup="true">품목 <span class="nav-drop__caret" aria-hidden="true">▾</span></button>
+        <div class="nav-drop__menu" id="nav-items">
+          <a href="{{ROOT}}14k-18k/">14K·18K 주얼리</a>
+          <a href="{{ROOT}}gold-jewelry/">순금 주얼리</a>
+          <a href="{{ROOT}}couple-ring/">커플링</a>
+          <a href="{{ROOT}}dolbanji/">돌반지</a>
+          <a href="{{ROOT}}gold-gift/">골드바·선물</a>
+          <a href="{{ROOT}}wedding-diamond/">예물·다이아</a>
+        </div>
+      </div>
+      <a href="{{ROOT}}about/">매장 소개</a>
+      <a href="{{ROOT}}visit/">오시는 길</a>
     </nav>
     <a class="btn btn--line header__cta" href="tel:050713751079">전화 상담</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기">
@@ -25,12 +35,17 @@
     </button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="{{ROOT}}#price">오늘의 시세</a>
-    <a href="{{ROOT}}gold-buy/index.html">금매입</a>
-    <a href="{{ROOT}}14k-18k/index.html">14K·18K 주얼리</a>
-    <a href="{{ROOT}}gold-jewelry/index.html">순금 주얼리</a>
-    <a href="{{ROOT}}gold-gift/index.html">골드바·선물</a>
-    <a href="{{ROOT}}visit/index.html">오시는 길</a>
+    <a href="{{ROOT}}gold-price/">오늘의 시세</a>
+    <a href="{{ROOT}}global-gold/">국제 금시세</a>
+    <a href="{{ROOT}}gold-buy/">금매입</a>
+    <a href="{{ROOT}}14k-18k/">14K·18K 주얼리</a>
+    <a href="{{ROOT}}gold-jewelry/">순금 주얼리</a>
+    <a href="{{ROOT}}couple-ring/">커플링</a>
+    <a href="{{ROOT}}dolbanji/">돌반지</a>
+    <a href="{{ROOT}}gold-gift/">골드바·선물</a>
+    <a href="{{ROOT}}wedding-diamond/">예물·다이아</a>
+    <a href="{{ROOT}}about/">매장 소개</a>
+    <a href="{{ROOT}}visit/">오시는 길</a>
     <a class="mobile-menu__call" href="tel:050713751079">0507-1375-1079 전화하기</a>
   </div>
 </header>
