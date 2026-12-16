@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """종로금은방 금거래소 수원영통점 — 정적 사이트 빌드
 
-하는 일은 두 가지뿐입니다.
+하는 일은 세 가지뿐입니다.
 
 1) 공통 헤더·푸터·콜바 삽입
    각 페이지 HTML 에 아래처럼 한 줄만 적어 두면,
@@ -11,7 +11,15 @@
    두 번째 실행부터는 이미 들어간 블록을 새 내용으로 갈아 끼웁니다.
    (partials 안의 {{ROOT}} 는 페이지 깊이에 맞춰 '' 또는 '../' 로 바뀝니다.)
 
-2) sitemap.xml 생성
+2) 금시세 값 주입 (단일 소스 prices.json)
+   시세 숫자와 기준일은 prices.json 한 곳에만 적습니다.
+   페이지의 값 자리에는  <!-- #price 24k_1don_buy -->  같은 표시를 두고,
+   이 스크립트가 그 자리의 값을 매번 다시 계산해 채웁니다.
+   표시는 채운 뒤에도 그대로 남으므로 다음 실행에서도 같은 자리를 찾아 갱신합니다.
+   구조화 데이터(JSON-LD)의 숫자처럼 주석을 둘 수 없는 자리는 아래 PRICE_RULES 에
+   문장·필드 모양으로 적어 두고 같은 값으로 맞춥니다.
+
+3) sitemap.xml 생성
    아래 PAGES 목록에 한 줄 추가하면 사이트맵에 함께 들어갑니다.
 
 사용법:
@@ -24,6 +32,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 import pathlib
 import re
 import subprocess
@@ -298,11 +307,232 @@ def build_llms_full() -> None:
     print(f"  갱신  llms-full.txt  ({len(out):,}자 / 12페이지)")
 
 
+# ── 금시세 단일 소스: prices.json → 페이지 값 주입 ────────────────────
+# 시세 값은 prices.json 한 곳에만 있습니다. 페이지의 숫자 자리에는
+#     <!-- #price 24k_1don_buy -->619,000
+# 처럼 표시를 두고, 이 스크립트가 표시 뒤의 숫자만 골라 오늘 값으로 바꿉니다.
+# 표시는 지워지지 않으므로 다음 실행에서도 같은 자리를 다시 찾습니다.
+
+PRICE_FILE = ROOT / "prices.json"
+
+PRICE_MARK = re.compile(r"<!--\s*#price\s+(?P<key>[a-z0-9_]+)\s*-->")
+
+# 값의 모양. 표시 뒤에서 '이 모양'만 골라 바꾸므로 '원' 같은 단위는 그대로 남습니다.
+VALUE_SHAPE = {
+    "num": r"\d{1,3}(?:,\d{3})+",                  # 619,000
+    "date_kr": r"\d{4}년 \d{1,2}월 \d{1,2}일",     # 2026년 12월 16일
+    "date_dot": r"\d{4}\. \d{1,2}\. \d{1,2}",     # 2026. 12. 16
+}
+
+# 규칙 안에서 쓸 수 있는 모양: {키} 는 화면 모양(619,000),
+# {키:plain} 은 구조화 데이터용 숫자만(619000).
+PLAIN = "plain"
+
+# 주석을 둘 수 없는 자리(JSON-LD 의 숫자·문장, aria-label 같은 속성값)용 규칙.
+# {키} 자리에 그 값을 끼워 넣습니다. 기대 매치 수가 다르면 빌드를 멈추므로,
+# 문장이나 구조화 데이터 모양이 바뀌면 조용히 틀리지 않고 바로 드러납니다.
+PRICE_RULES: list[tuple[str, str, int]] = [
+    # ── 홈
+    ("index.html", 'aria-label="{date_kr} 오늘의 금시세"', 1),
+    ("index.html", "이 페이지의 시세는 {date_kr} 기준이며", 1),
+    ("index.html",
+     "{date_kr} 기준 순금 1돈은 매입 {24k_1don_buy}원, 판매 {24k_1don_sell}원(부가세 별도)입니다.", 1),
+    ("index.html", '"price": "{24k_1don_buy:plain}"', 1),
+    ("index.html", '"minPrice": "{14k_1don_buy:plain}"', 1),
+    ("index.html", '"maxPrice": "{18k_1don_buy:plain}"', 1),
+    # ── 시세 페이지
+    ("gold-price/index.html",
+     "{date_kr} 기준 순금 24K 1돈(3.75g), 18K, 14K, 치금의 매입가와 판매가.", 1),
+    ("gold-price/index.html",
+     "{date_kr} 기준 순금 1돈은 매입 {24k_1don_buy}원, 판매 {24k_1don_sell}원(부가세 별도)입니다.", 1),
+    # ── 선물 페이지 (골드바 구조화 데이터 가격 = 순금 1돈 판매가)
+    ("gold-gift/index.html", '"price": "{24k_1don_sell:plain}"', 1),
+    ("gold-gift/index.html",
+     "{date_kr} 기준 순금 24K 1돈(3.75g) 매입가는 {24k_1don_buy}원, 판매가는 {24k_1don_sell}원(부가세 별도)입니다.", 1),
+    # ── 돌반지 페이지 (돌반지 1돈 가격 = 순금 1돈 판매가, price·priceSpecification.price·minPrice)
+    ("dolbanji/index.html", '"price": "{24k_1don_sell:plain}"', 2),
+    ("dolbanji/index.html", '"minPrice": "{24k_1don_sell:plain}"', 1),
+    # ── 홈 초안(index-short) — 승인 전 보관본
+    ("index-short.html",
+     "{date_kr} 기준, 순금 24K 1돈(3.75g) 매입가는 {24k_1don_buy}원이고 판매가는 {24k_1don_sell}원입니다.", 1),
+    # ── AI 크롤러용 요약 파일(순수 텍스트라 주석 표시를 둘 수 없다)
+    ("llms.txt",
+     ": 순금 24K 골드바 1돈 {goldbar_1don_buy}원, 순금 반지 {ring_1don_buy}원, "
+     "순금 목걸이·팔찌 {necklace_1don_buy}원, 18K {18k_1don_buy}원, 14K {14k_1don_buy}원", 1),
+    ("llms.txt", "- 판매가(손님이 사실 때): 순금 1돈 {24k_1don_sell}원", 1),
+    ("llms.txt",
+     "{date_kr} 기준 순금 1돈은 매입 {24k_1don_buy}원, 판매 {24k_1don_sell}원(부가세 별도)입니다.", 1),
+]
+
+# 페이지 HTML 은 아니지만 시세 숫자를 쓰는 글 파일
+PRICE_TEXT_FILES = ["llms.txt"]
+
+
+class PriceSource:
+    """prices.json 을 읽어 '표시 키 → 화면에 적을 글자' 로 바꿔 둔다."""
+
+    def __init__(self, data: dict) -> None:
+        try:
+            self.date = dt.date.fromisoformat(str(data["date"]).strip())
+            prices = {k: int(v) for k, v in data["prices"].items()}
+            missing = [k for k in ("24k_1don_buy", "24k_1don_sell", "goldbar_1don_buy",
+                                   "ring_1don_buy", "necklace_1don_buy", "18k_1don_buy",
+                                   "14k_1don_buy") if k not in prices]
+            if missing:
+                raise KeyError(", ".join(missing))
+        except (KeyError, ValueError, TypeError) as exc:
+            sys.exit(f"prices.json 형식이 잘못되었습니다: {exc}")
+        self.values: dict[str, int] = dict(prices)
+        buy = prices["24k_1don_buy"]
+        if buy % 2:
+            print(f"  경고  24k_1don_buy({buy:,})가 홀수라 반돈은 내림 계산합니다")
+        self.values["24k_half_don_buy"] = buy // 2
+        self.values["24k_2don_buy"] = buy * 2
+        d = self.date
+        self.text: dict[str, str] = {k: f"{v:,}" for k, v in self.values.items()}
+        self.text["date_kr"] = f"{d.year}년 {d.month}월 {d.day}일"
+        self.text["date_dot"] = f"{d.year}. {d.month}. {d.day}"
+        self.shape: dict[str, str] = {k: "num" for k in self.values}
+        self.shape["date_kr"] = "date_kr"
+        self.shape["date_dot"] = "date_dot"
+
+    def value(self, key: str, where: str = "") -> tuple[str, str]:
+        if key not in self.text:
+            sys.exit(f"prices.json 에 없는 시세 키입니다: '{key}'  ({where})")
+        return self.text[key], self.shape[key]
+
+
+def load_price_source() -> PriceSource:
+    if not PRICE_FILE.is_file():
+        sys.exit("prices.json 이 없습니다.")
+    try:
+        return PriceSource(json.loads(PRICE_FILE.read_text(encoding="utf-8")))
+    except json.JSONDecodeError as exc:
+        sys.exit(f"prices.json 을 읽을 수 없습니다: {exc}")
+
+
+def fill_marks(html: str, src: PriceSource, where: str) -> tuple[str, set[str]]:
+    """<!-- #price 키 --> 표시 뒤의 값을 오늘 값으로 바꾼다. 표시는 그대로 둔다."""
+    out: list[str] = []
+    pos = 0
+    used: set[str] = set()
+    for m in PRICE_MARK.finditer(html):
+        line_no = html.count("\n", 0, m.start()) + 1
+        text, shape = src.value(m.group("key"), f"{where}:{line_no}행")
+        out.append(html[pos:m.end()])
+        out.append(text)
+        rest = html[m.end():]
+        mm = re.match(VALUE_SHAPE[shape], rest)
+        pos = m.end() + (mm.end() if mm else 0)
+        used.add(m.group("key"))
+    out.append(html[pos:])
+    return "".join(out), used
+
+
+def _tpl_pieces(tpl: str) -> list[str]:
+    return re.split(r"(\{[a-z0-9_]+(?::plain)?\})", tpl)
+
+
+def _slot(piece: str) -> tuple[str, bool]:
+    """'{24k_1don_buy}' → ('24k_1don_buy', False), '{24k_1don_buy:plain}' → (…, True)"""
+    body = piece[1:-1]
+    if body.endswith(":" + PLAIN):
+        return body[: -len(PLAIN) - 1], True
+    return body, False
+
+
+def _tpl_regex(tpl: str, src: PriceSource) -> re.Pattern[str]:
+    parts = []
+    for piece in _tpl_pieces(tpl):
+        if piece.startswith("{") and piece.endswith("}"):
+            key, plain = _slot(piece)
+            parts.append(r"(?:\d+)" if plain else "(?:%s)" % VALUE_SHAPE[src.value(key)[1]])
+        else:
+            parts.append(re.escape(piece))
+    return re.compile("".join(parts))
+
+
+def _tpl_text(tpl: str, src: PriceSource) -> str:
+    out = []
+    for piece in _tpl_pieces(tpl):
+        if piece.startswith("{") and piece.endswith("}"):
+            key, plain = _slot(piece)
+            out.append(str(src.values[key]) if plain else src.value(key)[0])
+        else:
+            out.append(piece)
+    return "".join(out)
+
+
+def fill_rules(rel: str, html: str, src: PriceSource) -> tuple[str, set[str]]:
+    used: set[str] = set()
+    for target, tpl, expected in PRICE_RULES:
+        if target != rel:
+            continue
+        rx = _tpl_regex(tpl, src)
+        found = len(rx.findall(html))
+        if found != expected:
+            sys.exit(
+                f"시세 규칙 불일치 — {rel}\n"
+                f"  규칙: {tpl!r}\n"
+                f"  기대 {expected}곳, 실제 {found}곳.\n"
+                f"  문장이나 구조화 데이터를 고쳤다면 build.py 의 PRICE_RULES 를 함께 맞춰 주세요."
+            )
+        html = rx.sub(lambda _m: _tpl_text(tpl, src), html)
+        used |= {_slot(p)[0] for p in _tpl_pieces(tpl) if p.startswith("{")}
+    return html, used
+
+
+def lint_unmanaged(rel: str, html: str, src: PriceSource) -> None:
+    """마커·규칙 밖에 오늘 시세와 같은 숫자가 남아 있으면 알린다."""
+    probe = html
+    for target, tpl, _n in PRICE_RULES:
+        if target == rel:
+            probe = _tpl_regex(tpl, src).sub("", probe)
+    probe = re.sub(
+        r"<!--\s*#price\s+[a-z0-9_]+\s*-->(?:%s)?" % "|".join(VALUE_SHAPE.values()),
+        "", probe,
+    )
+    for key in src.values:
+        num = src.text[key]
+        if num == "0":
+            continue
+        for m in re.finditer(r"(?<![\d,])%s(?![\d,])" % re.escape(num), probe):
+            line = probe.count("\n", 0, m.start()) + 1
+            print(f"  주의  {rel}  {key}({num}) 값이 마커 없이 남아 있습니다 ({line}행 근처)")
+
+
+def build_prices() -> None:
+    src = load_price_source()
+    d = src.date
+    print(f"  prices.json  기준일 {d.year}-{d.month:02d}-{d.day:02d} · 값 {len(src.values)}종")
+
+    # partials 안의 표시도 키가 올바른지 확인한다 (페이지에 들어가기 전에 미리 걸러 낸다)
+    if PARTIAL_DIR.is_dir():
+        for part in sorted(PARTIAL_DIR.glob("*.html")):
+            fill_marks(part.read_text(encoding="utf-8"), src, f"partials/{part.name}")
+
+    total = 0
+    targets = pages_on_disk() + [ROOT / rel for rel in PRICE_TEXT_FILES if (ROOT / rel).is_file()]
+    for page in targets:
+        rel = str(page.relative_to(ROOT))
+        html = original = page.read_text(encoding="utf-8")
+        html, marks = fill_marks(html, src, rel)
+        html, rules = fill_rules(rel, html, src)
+        lint_unmanaged(rel, html, src)
+        if html != original:
+            page.write_text(html, encoding="utf-8")
+            print(f"  갱신  {rel}  (시세 값 {len(marks | rules)}종)")
+            total += 1
+    if not total:
+        print("  시세 값 변경 없음")
+
+
 def main() -> None:
     print("빌드 시작")
     partials = load_partials()
     print(f"  partials: {', '.join(partials)}")
     build_pages(partials)
+    build_prices()
     stamp_date_modified()
     build_llms_full()
     build_sitemap()
