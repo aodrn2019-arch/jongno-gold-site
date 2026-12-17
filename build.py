@@ -352,6 +352,8 @@ PRICE_RULES: list[tuple[str, str, int]] = [
     # ── 돌반지 페이지 (돌반지 1돈 가격 = 순금 1돈 판매가, price·priceSpecification.price·minPrice)
     ("dolbanji/index.html", '"price": "{24k_1don_sell:plain}"', 2),
     ("dolbanji/index.html", '"minPrice": "{24k_1don_sell:plain}"', 1),
+    # ── 순금 주얼리 페이지 (목걸이·팔찌·반지·귀걸이 4종의 1돈 기준 판매가)
+    ("gold-jewelry/index.html", '"price": "{24k_1don_sell:plain}"', 4),
     # ── 홈 초안(index-short) — 승인 전 보관본
     ("index-short.html",
      "{date_kr} 기준, 순금 24K 1돈(3.75g) 매입가는 {24k_1don_buy}원이고 판매가는 {24k_1don_sell}원입니다.", 1),
