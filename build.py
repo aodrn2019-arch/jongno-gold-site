@@ -358,6 +358,8 @@ PRICE_RULES: list[tuple[str, str, int]] = [
     ("index-short.html",
      "{date_kr} 기준, 순금 24K 1돈(3.75g) 매입가는 {24k_1don_buy}원이고 판매가는 {24k_1don_sell}원입니다.", 1),
     # ── AI 크롤러용 요약 파일(순수 텍스트라 주석 표시를 둘 수 없다)
+    ("llms.txt", "## 오늘의 시세 ({date_kr} 기준, 1돈 = 3.75g)", 1),
+    ("llms.txt", "이 문서의 시세는 {date_kr} 기준이며", 1),
     ("llms.txt",
      ": 순금 24K 골드바 1돈 {goldbar_1don_buy}원, 순금 반지 {ring_1don_buy}원, "
      "순금 목걸이·팔찌 {necklace_1don_buy}원, 18K {18k_1don_buy}원, 14K {14k_1don_buy}원", 1),
@@ -508,10 +510,16 @@ def build_prices() -> None:
     d = src.date
     print(f"  prices.json  기준일 {d.year}-{d.month:02d}-{d.day:02d} · 값 {len(src.values)}종")
 
-    # partials 안의 표시도 키가 올바른지 확인한다 (페이지에 들어가기 전에 미리 걸러 낸다)
+    # partials 안의 표시도 키가 올바른지 확인하고, 값도 오늘 값으로 맞춰 둔다.
+    # (페이지에 들어간 뒤에도 fill_marks 가 한 번 더 채우지만, 부품 파일 자체가
+    #  옛 숫자를 들고 있으면 헷갈리므로 같이 갱신한다.)
     if PARTIAL_DIR.is_dir():
         for part in sorted(PARTIAL_DIR.glob("*.html")):
-            fill_marks(part.read_text(encoding="utf-8"), src, f"partials/{part.name}")
+            raw = part.read_text(encoding="utf-8")
+            filled, _used = fill_marks(raw, src, f"partials/{part.name}")
+            if filled != raw:
+                part.write_text(filled, encoding="utf-8")
+                print(f"  갱신  partials/{part.name}")
 
     total = 0
     targets = pages_on_disk() + [ROOT / rel for rel in PRICE_TEXT_FILES if (ROOT / rel).is_file()]
