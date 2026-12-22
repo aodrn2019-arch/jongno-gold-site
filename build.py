@@ -18,6 +18,8 @@
    표시는 채운 뒤에도 그대로 남으므로 다음 실행에서도 같은 자리를 찾아 갱신합니다.
    구조화 데이터(JSON-LD)의 숫자처럼 주석을 둘 수 없는 자리는 아래 PRICE_RULES 에
    문장·필드 모양으로 적어 두고 같은 값으로 맞춥니다.
+   네이버 플레이스 평점·리뷰 수(prices.json 의 reviews 블록)도 같은 방식으로
+   페이지의  <!-- #review total -->  같은 표시 자리에 채웁니다.
 
 3) sitemap.xml 생성
    아래 PAGES 목록에 한 줄 추가하면 사이트맵에 함께 들어갑니다.
@@ -322,6 +324,8 @@ VALUE_SHAPE = {
     "num": r"\d{1,3}(?:,\d{3})+",                  # 619,000
     "date_kr": r"\d{4}년 \d{1,2}월 \d{1,2}일",     # 2026년 12월 16일
     "date_dot": r"\d{4}\. \d{1,2}\. \d{1,2}",     # 2026. 12. 16
+    "rating": r"\d{1,2}\.\d{1,2}",                 # 4.95
+    "date_dot_compact": r"\d{4}\.\d{1,2}\.\d{1,2}",  # 2026.12.16
 }
 
 # 규칙 안에서 쓸 수 있는 모양: {키} 는 화면 모양(619,000),
@@ -372,6 +376,50 @@ PRICE_RULES: list[tuple[str, str, int]] = [
 PRICE_TEXT_FILES = ["llms.txt"]
 
 
+REVIEW_MARK = re.compile(r"<!--\s*#review\s+(?P<key>[a-z0-9_]+)\s*-->")
+
+
+class ReviewSource:
+    """prices.json 의 reviews 블록을 '표시 키 → 화면에 적을 글자' 로 바꿔 둔다."""
+
+    def __init__(self, data: dict) -> None:
+        block = data.get("reviews")
+        if not isinstance(block, dict):
+            sys.exit("prices.json 에 reviews 블록이 없습니다.")
+        try:
+            d = dt.date.fromisoformat(str(block["date"]).strip())
+            rating = str(block["rating"]).strip()
+            total = int(block["total"])
+            visitor = int(block["visitor"])
+        except (KeyError, ValueError, TypeError) as exc:
+            sys.exit(f"prices.json reviews 형식이 잘못되었습니다: {exc}")
+        if not re.fullmatch(r"\d{1,2}\.\d{1,2}", rating):
+            sys.exit(f"prices.json reviews.rating 형식이 잘못되었습니다: {rating!r}")
+        if total < 0 or visitor < 0:
+            sys.exit("prices.json reviews 의 리뷰 수는 0 이상이어야 합니다.")
+        self.date = d
+        self.values = {"total": total, "visitor": visitor}
+        self.text = {
+            "total": f"{total:,}",
+            "visitor": f"{visitor:,}",
+            "rating": rating,
+            "date_dot_compact": f"{d.year}.{d.month}.{d.day}",
+            "date_dot": f"{d.year}. {d.month}. {d.day}",
+        }
+        self.shape = {
+            "total": "num",
+            "visitor": "num",
+            "rating": "rating",
+            "date_dot_compact": "date_dot_compact",
+            "date_dot": "date_dot",
+        }
+
+    def value(self, key: str, where: str = "") -> tuple[str, str]:
+        if key not in self.text:
+            sys.exit(f"prices.json reviews 에 없는 키입니다: '{key}'  ({where})")
+        return self.text[key], self.shape[key]
+
+
 class PriceSource:
     """prices.json 을 읽어 '표시 키 → 화면에 적을 글자' 로 바꿔 둔다."""
 
@@ -406,21 +454,22 @@ class PriceSource:
         return self.text[key], self.shape[key]
 
 
-def load_price_source() -> PriceSource:
+def load_price_source() -> tuple[PriceSource, ReviewSource]:
     if not PRICE_FILE.is_file():
         sys.exit("prices.json 이 없습니다.")
     try:
-        return PriceSource(json.loads(PRICE_FILE.read_text(encoding="utf-8")))
+        data = json.loads(PRICE_FILE.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         sys.exit(f"prices.json 을 읽을 수 없습니다: {exc}")
+    return PriceSource(data), ReviewSource(data)
 
 
-def fill_marks(html: str, src: PriceSource, where: str) -> tuple[str, set[str]]:
-    """<!-- #price 키 --> 표시 뒤의 값을 오늘 값으로 바꾼다. 표시는 그대로 둔다."""
+def fill_marks(html: str, src, where: str, mark: re.Pattern[str] = PRICE_MARK) -> tuple[str, set[str]]:
+    """<!-- #price 키 --> · <!-- #review 키 --> 표시 뒤의 값을 오늘 값으로 바꾼다. 표시는 그대로 둔다."""
     out: list[str] = []
     pos = 0
     used: set[str] = set()
-    for m in PRICE_MARK.finditer(html):
+    for m in mark.finditer(html):
         line_no = html.count("\n", 0, m.start()) + 1
         text, shape = src.value(m.group("key"), f"{where}:{line_no}행")
         out.append(html[pos:m.end()])
@@ -505,10 +554,26 @@ def lint_unmanaged(rel: str, html: str, src: PriceSource) -> None:
             print(f"  주의  {rel}  {key}({num}) 값이 마커 없이 남아 있습니다 ({line}행 근처)")
 
 
+def lint_reviews(rel: str, html: str, src: ReviewSource) -> None:
+    """마커 밖에 오늘 리뷰 숫자(총 리뷰·방문자 리뷰)가 남아 있으면 알린다."""
+    probe = re.sub(
+        r"<!--\s*#review\s+[a-z0-9_]+\s*-->(?:%s)?" % "|".join(VALUE_SHAPE.values()),
+        "", html,
+    )
+    for key in ("total", "visitor"):
+        num = src.text[key]
+        for m in re.finditer(r"(?<![\d,])%s(?![\d,])" % re.escape(num), probe):
+            line = probe.count("\n", 0, m.start()) + 1
+            print(f"  주의  {rel}  reviews.{key}({num}) 값이 마커 없이 남아 있습니다 ({line}행 근처)")
+
+
 def build_prices() -> None:
-    src = load_price_source()
+    src, review = load_price_source()
     d = src.date
     print(f"  prices.json  기준일 {d.year}-{d.month:02d}-{d.day:02d} · 값 {len(src.values)}종")
+    rd = review.date
+    print(f"  prices.json reviews  기준일 {rd.year}-{rd.month:02d}-{rd.day:02d} · "
+          f"리뷰 {review.text['total']} · 방문자 {review.text['visitor']} · 평점 {review.text['rating']}")
 
     # partials 안의 표시도 키가 올바른지 확인하고, 값도 오늘 값으로 맞춰 둔다.
     # (페이지에 들어간 뒤에도 fill_marks 가 한 번 더 채우지만, 부품 파일 자체가
@@ -517,6 +582,7 @@ def build_prices() -> None:
         for part in sorted(PARTIAL_DIR.glob("*.html")):
             raw = part.read_text(encoding="utf-8")
             filled, _used = fill_marks(raw, src, f"partials/{part.name}")
+            filled, _rused = fill_marks(filled, review, f"partials/{part.name}", REVIEW_MARK)
             if filled != raw:
                 part.write_text(filled, encoding="utf-8")
                 print(f"  갱신  partials/{part.name}")
@@ -528,10 +594,17 @@ def build_prices() -> None:
         html = original = page.read_text(encoding="utf-8")
         html, marks = fill_marks(html, src, rel)
         html, rules = fill_rules(rel, html, src)
+        html, review_marks = fill_marks(html, review, rel, REVIEW_MARK)
         lint_unmanaged(rel, html, src)
+        lint_reviews(rel, html, review)
         if html != original:
             page.write_text(html, encoding="utf-8")
-            print(f"  갱신  {rel}  (시세 값 {len(marks | rules)}종)")
+            bits = []
+            if marks | rules:
+                bits.append(f"시세 값 {len(marks | rules)}종")
+            if review_marks:
+                bits.append(f"리뷰 값 {len(review_marks)}종")
+            print(f"  갱신  {rel}  ({' · '.join(bits)})")
             total += 1
     if not total:
         print("  시세 값 변경 없음")
