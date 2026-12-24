@@ -3,13 +3,13 @@
   "_주의": "14K·18K는 매입가만 있습니다. 판매가는 사이트에 근거가 없으므로 이 파일에도 넣지 않습니다. 24k_half_don_buy(반돈)·24k_2don_buy(2돈)는 24k_1don_buy에서 build.py가 자동 계산합니다.",
   "date": "2026-12-24",
   "prices": {
-    "24k_1don_buy": 619000,
-    "24k_1don_sell": 620000,
-    "goldbar_1don_buy": 619000,
-    "ring_1don_buy": 612000,
-    "necklace_1don_buy": 610000,
-    "18k_1don_buy": 463000,
-    "14k_1don_buy": 361000
+    "24k_1don_buy": 621000,
+    "24k_1don_sell": 622000,
+    "goldbar_1don_buy": 621000,
+    "ring_1don_buy": 614000,
+    "necklace_1don_buy": 612000,
+    "18k_1don_buy": 465000,
+    "14k_1don_buy": 363000
   },
   "reviews": {
     "date": "2026-12-24",
