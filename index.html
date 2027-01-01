@@ -245,6 +245,92 @@
   ]
 }
 </script>
+<style id="display-showcase-style">
+.display-showcase {
+  position: relative;
+  background:
+    radial-gradient(60% 90% at 0% 0%, #F7F2E7 0%, rgba(247, 242, 231, 0) 72%),
+    var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(26px, 2.6vw, 38px) 0 clamp(30px, 3vw, 44px);
+}
+.display-showcase__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 32px;
+  margin-bottom: clamp(14px, 1.4vw, 20px);
+}
+.display-showcase__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: .69rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--gold-deep);
+}
+.display-showcase__label::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+  flex: none;
+}
+.display-showcase__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.32rem, 2.05vw, 1.82rem);
+  line-height: 1.44;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.display-showcase__sub {
+  margin: 0 0 4px;
+  font-size: .83rem;
+  line-height: 1.65;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.display-showcase__frame {
+  position: relative;
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--dark-2);
+  border: 1px solid rgba(169, 133, 74, .26);
+  box-shadow: 0 34px 70px -46px rgba(28, 26, 23, .55);
+  isolation: isolate;
+}
+.display-showcase__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  pointer-events: none;
+}
+.display-showcase__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: center 65%;
+}
+@media (max-width: 700px) {
+  .display-showcase { padding: 20px 0 26px; }
+  .display-showcase__head { gap: 8px; margin-bottom: 12px; }
+  .display-showcase__label { margin-bottom: 6px; font-size: .64rem; letter-spacing: .12em; }
+  .display-showcase__title { font-size: 1.22rem; line-height: 1.45; }
+  .display-showcase__sub { font-size: .79rem; }
+  .display-showcase__frame { border-radius: 14px; }
+  .display-showcase__frame img { aspect-ratio: 4 / 3; object-position: center 68%; }
+}
+</style>
 </head>
 <body>
 
@@ -385,6 +471,22 @@
       <a class="notice__phone" href="tel:050713751079">0507-1375-1079</a>
     </div>
   </aside>
+
+  <!-- STORE DISPLAY SHOWCASE (매장 실물 진열) -->
+  <section class="display-showcase" aria-label="매장 실물 진열">
+    <div class="wrap">
+      <div class="display-showcase__head">
+        <div>
+          <p class="display-showcase__label">매장 실물 진열</p>
+          <h2 class="display-showcase__title">다양한 14K·18K 주얼리 · 순금 제품을 매장에서 직접 비교하세요</h2>
+        </div>
+        <p class="display-showcase__sub">14K·18K 주얼리 · 순금 목걸이·팔찌 · 골드바 · 돌반지 상시 진열</p>
+      </div>
+      <figure class="display-showcase__frame">
+        <img src="assets/store-display-clean.jpg" alt="종로금은방 금거래소 수원영통점 매장 진열장에 전시된 다양한 순금 목걸이·팔찌와 주얼리" width="1179" height="903" loading="eager">
+      </figure>
+    </div>
+  </section>
 
   <!-- DESIGN CHANNELS (시세표 바로 위) -->
   <section class="design-strip" aria-label="제품 디자인 채널">
